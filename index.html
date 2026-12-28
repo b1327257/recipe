@@ -1160,6 +1160,195 @@ dialog.fb-dialog::backdrop{
 }
 .fb-dialog label{margin:8px 0 4px;font-size:12.5px}
 
+/* ---- Phase 2 & 3: Gemini AI UI & Parallel Cooking Timeline ---- */
+.ai-soft-btn{
+ background:linear-gradient(135deg,#fff6ec,#fbe9d7);
+ border:1px solid #e7c29f;color:#8c421c;font-weight:700;
+}
+.ai-soft-btn:hover{filter:brightness(.98)}
+.ai-mini-btn{
+ background:linear-gradient(135deg,#fff6ec,#fbe9d7);
+ border:1px solid #e7c29f;color:#8c421c;font-weight:700;
+ font-size:12px;padding:4px 10px;min-height:28px;border-radius:99px;
+}
+.tag.ai-tag{
+ background:linear-gradient(135deg,#fff6ec,#fbe9d7);
+ border-color:#e7c29f;color:#8c421c;font-weight:700;
+}
+.ai-dlg{width:min(94vw,520px);max-height:88dvh}
+.ai-dlg textarea{
+ width:100%;font:inherit;color:var(--ink);
+ background:var(--bg);border:1px solid var(--line);
+ border-radius:var(--r-md);padding:10px 12px;min-height:110px;
+ resize:vertical;margin:0 0 8px;line-height:1.55;
+}
+.ai-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.ai-chip{
+ font-size:12px;padding:5px 11px;min-height:30px;border-radius:99px;
+ background:var(--bg-sub);border:1px solid var(--line);color:var(--ink);
+ font-weight:600;
+}
+.ai-chip.on{
+ background:var(--acc-soft);border-color:var(--acc);color:var(--acc);
+}
+.ai-status{
+ font-size:12.5px;color:var(--sub);padding:9px 12px;border-radius:10px;
+ background:var(--bg-sub);border:1px solid var(--line);margin:8px 0;
+ line-height:1.5;word-break:break-word;
+}
+.ai-status.loading{
+ background:var(--amber-soft);color:var(--amber);border-color:rgba(199,125,47,.3);
+}
+.ai-status.err{
+ background:var(--danger-soft);color:var(--danger);border-color:rgba(184,68,68,.25);
+}
+.ai-photo-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.ai-photo-prev{
+ width:64px;height:64px;object-fit:cover;border-radius:10px;
+ border:1px solid var(--line);background:var(--bg-sub);
+}
+.ai-plan-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.ai-plan-card{
+ background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);
+ padding:12px;box-shadow:0 1px 2px rgba(45,35,28,.04);
+}
+.ai-plan-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.ai-plan-title{font-weight:700;font-size:14.5px;color:var(--ink)}
+.ai-plan-time{
+ font-size:11.5px;font-weight:700;color:var(--acc);background:var(--acc-soft);
+ padding:2px 8px;border-radius:99px;white-space:nowrap;
+}
+.ai-plan-reason{font-size:12.5px;color:var(--sub);line-height:1.5;margin:4px 0 8px}
+.ai-plan-dishes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ai-plan-dish{
+ font-size:12px;padding:4px 10px;min-height:28px;border-radius:99px;
+ background:var(--bg-sub);border:1px solid var(--line);color:var(--ink);
+}
+.ai-plan-dish.extra{border-style:dashed;color:var(--sub);cursor:default}
+.ai-plan-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.ai-arr-out{
+ background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);
+ padding:12px;margin-top:10px;font-size:13.5px;line-height:1.65;
+ white-space:pre-wrap;word-break:break-word;
+}
+.ai-arr-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+
+/* ---- Parallel Cooking Timeline View (#vTimeline) ---- */
+.tl-head-card{
+ background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+ padding:14px;margin-bottom:12px;box-shadow:var(--sh);
+}
+.tl-dishes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.tl-dish-pill{
+ display:inline-flex;align-items:center;gap:6px;
+ font-size:12.5px;font-weight:700;padding:5px 11px;min-height:30px;
+ border-radius:99px;background:var(--bg-sub);border:1px solid var(--line);color:var(--ink);
+}
+.tl-dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px;display:inline-block}
+.tl-cond-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.tl-note-row{display:flex;gap:8px;align-items:center;margin-top:6px}
+.tl-note-row input{
+ flex:1;min-width:0;font:inherit;font-size:13px;color:var(--ink);
+ background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);
+ padding:8px 11px;min-height:38px;
+}
+.tl-summary{
+ background:linear-gradient(135deg,#fff8ef,#fdf1e2);
+ border:1px solid #ebd0b0;border-radius:var(--r-md);
+ padding:12px 14px;margin-bottom:12px;
+}
+.tl-sum-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tl-badge{
+ font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;
+ background:var(--acc);color:#fff;
+}
+.tl-badge.prog{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.tl-sum-txt{font-size:13.5px;line-height:1.55;color:var(--ink);margin:0}
+.tl-sec-title{
+ font-size:14px;font-weight:700;color:var(--ink);margin:14px 0 8px;
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.tl-prep-list{
+ background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+ overflow:hidden;margin-bottom:14px;
+}
+.tl-prep-item{
+ display:flex;align-items:flex-start;gap:10px;padding:10px 12px;
+ border-bottom:1px solid var(--line);cursor:pointer;font-size:13.5px;line-height:1.5;
+}
+.tl-prep-item:last-child{border-bottom:none}
+.tl-prep-item input{margin-top:3px;width:18px;height:18px;accent-color:var(--acc);flex:0 0 18px}
+.tl-prep-item.done{opacity:.55;text-decoration:line-through}
+.tl-prep-dish{
+ display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;
+ color:var(--sub);margin-right:6px;
+}
+.tl-steps{
+ position:relative;display:flex;flex-direction:column;gap:10px;
+ padding-left:18px;margin-bottom:18px;
+}
+.tl-steps::before{
+ content:"";position:absolute;left:7px;top:12px;bottom:12px;width:2px;
+ background:var(--line);border-radius:2px;
+}
+.tl-step{
+ position:relative;background:var(--card);border:1px solid var(--line);
+ border-radius:var(--r-md);padding:12px 13px;box-shadow:0 1px 2px rgba(45,35,28,.04);
+ transition:border-color .15s,background .15s,opacity .15s;cursor:pointer;
+}
+.tl-step::before{
+ content:"";position:absolute;left:-16px;top:18px;width:10px;height:10px;
+ border-radius:50%;background:var(--bg);border:2.5px solid var(--sub);
+}
+.tl-step.cur{
+ border-color:var(--acc);background:#fffdf9;
+ box-shadow:0 3px 12px rgba(180,83,42,.12);
+}
+.tl-step.cur::before{background:var(--acc);border-color:var(--acc)}
+.tl-step.done{opacity:.56;background:var(--bg-sub)}
+.tl-step.done::before{background:#5d8a5e;border-color:#5d8a5e}
+.tl-step-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.tl-at{
+ font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+ font-size:12px;font-weight:800;color:var(--acc);background:var(--acc-soft);
+ padding:2px 8px;border-radius:6px;
+}
+.tl-dish-tag{
+ display:inline-flex;align-items:center;gap:5px;
+ font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;
+ background:var(--bg-sub);color:var(--ink);border:1px solid var(--line);
+}
+.tl-par-badge{
+ font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;
+ background:#eef5ee;color:#3d6b3e;border:1px solid #c9dec9;
+}
+.tl-step-check{
+ margin-left:auto;font-size:12px;font-weight:700;color:var(--sub);
+}
+.tl-step.done .tl-step-check{color:#3d6b3e}
+.tl-step-action{font-size:15px;font-weight:700;color:var(--ink);margin:2px 0 4px}
+.tl-step.done .tl-step-action{text-decoration:line-through}
+.tl-step-detail{font-size:13.5px;color:var(--ink);line-height:1.6}
+.tl-timer-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+.tl-timer-btn{
+ display:inline-flex;align-items:center;gap:6px;
+ background:var(--acc);color:#fff;border:none;border-radius:99px;
+ padding:6px 13px;min-height:34px;font-size:12.5px;font-weight:700;
+ box-shadow:0 2px 6px rgba(180,83,42,.22);
+}
+.tl-timer-btn:active{transform:scale(.98)}
+.tl-timer-lbl{font-size:12px;color:var(--sub)}
+
+/* ---- Shopping Aisle Group Headers ---- */
+.shop-aisle-head{
+ padding:7px 12px;font-size:12px;font-weight:700;color:var(--acc);
+ background:var(--bg-sub);border-bottom:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;
+}
+.shop-aisle-head.done-head{color:var(--sub)}
+.l-plan-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.d-plan-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
 </style>
 </head>
 <body>
@@ -1214,6 +1403,7 @@ dialog.fb-dialog::backdrop{
  <div class="ing-panel-head">
  <span id="ingPanelTitle">冷蔵庫の食材で絞り込み（いずれかを含む）</span>
  <div class="ing-panel-acts">
+ <button type="button" class="ai-mini-btn" id="ingAiBtn">✨ AI献立提案</button>
  <button type="button" id="ingClearBtn" hidden>選択解除</button>
  <button type="button" id="ingEditToggleBtn">＋ 食材を編集</button>
  </div>
@@ -1234,6 +1424,7 @@ dialog.fb-dialog::backdrop{
  <div class="l-plan-bar" id="listPlanBar" hidden>
  <div class="l-plan-head">
  <span id="listPlanTitle">📌 作る！リスト</span>
+ <button type="button" class="ai-mini-btn" id="listPlanTimelineBtn">✨ 同時調理</button>
  </div>
  <div class="l-plan-tabs" id="listPlanTabs"></div>
  </div>
@@ -1259,6 +1450,7 @@ dialog.fb-dialog::backdrop{
  <div class="fhead">
  <label for="fText">レシピ本文（<code>---</code> 区切りで複数可）</label>
  <div class="fbtns">
+ <button type="button" class="tag ai-tag" id="btnAiImport">✨ AI自動整形</button>
  <button type="button" class="tag" id="btnCopyPrompt">Gemini用プロンプト</button>
  <button type="button" class="tag" id="btnInsertTpl">テンプレート挿入</button>
  </div>
@@ -1281,6 +1473,7 @@ dialog.fb-dialog::backdrop{
  <div class="bar">
  <h2 style="margin:0">買い物リスト</h2>
  <span class="sp"></span>
+ <button type="button" class="ai-soft-btn" id="sAiSort">✨ AI売り場整理</button>
  <button id="sCopy">未購入をコピー</button>
  </div>
  <div class="staple-box">
@@ -1315,6 +1508,7 @@ dialog.fb-dialog::backdrop{
  <div class="plan-head">
  <span id="planTitle">📌 作る！リスト</span>
  <div class="plan-head-acts" id="planHeadActs">
+ <button type="button" class="ai-soft-btn" id="planTimelineBtn">✨ 同時調理タイムライン</button>
  <button type="button" class="soft" id="planToShop">＋ 買い物へ</button>
  <button type="button" id="planClear">クリア</button>
  </div>
@@ -1322,6 +1516,33 @@ dialog.fb-dialog::backdrop{
  <div class="plan-tabs" id="planTabs"></div>
  </div>
  </section>
+ <section class="view" id="vTimeline">
+ <div class="bar">
+ <button type="button" id="tlBack">← 戻る</button>
+ <span class="sp"></span>
+ <button type="button" id="tlResetChk" hidden>チェックをリセット</button>
+ <button type="button" class="ai-soft-btn" id="tlRegenBtn" hidden>↻ 再生成</button>
+ </div>
+ <h2 style="margin:2px 0 10px">✨ 同時調理タイムライン</h2>
+ <div class="tl-head-card">
+ <div style="font-size:12.5px;font-weight:700;color:var(--sub)">📌 作る！リスト（タップでレシピ詳細へ）</div>
+ <div class="tl-dishes" id="tlDishes"></div>
+ <div style="font-size:12px;font-weight:700;color:var(--sub);margin-top:8px">調理環境・条件</div>
+ <div class="tl-cond-row" id="tlConds">
+ <button type="button" class="ai-chip on" data-tl-cond="stove2">コンロ2口</button>
+ <button type="button" class="ai-chip" data-tl-cond="stove1">コンロ1口</button>
+ <button type="button" class="ai-chip on" data-tl-cond="microwave">レンジ併用OK</button>
+ <button type="button" class="ai-chip" data-tl-cond="lessWash">洗い物少なめ</button>
+ </div>
+ <div class="tl-note-row">
+ <input type="text" id="tlNote" placeholder="要望（例: 18:30に熱々で出したい、子ども用に取り分け）">
+ <button type="button" class="primary" id="tlGenBtn">✨ 作成</button>
+ </div>
+ </div>
+ <div class="ai-status" id="tlStatus" hidden></div>
+ <div id="tlBody"></div>
+ </section>
+
 
  <section class="view help" id="vHelp">
  <div class="bar"><button id="hBack">← 戻る</button></div>
@@ -1511,6 +1732,10 @@ dialog.fb-dialog::backdrop{
  <svg class="ico" viewBox="0 0 24 24"><path d="M6.5 18h11a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.6 8.3 4.2 4.2 0 0 0 6.5 18z"/></svg>
  クラウド同期設定
  </button>
+ <button id="btnAiConfig">
+ <svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.5l-1.9-5.4L5 10.2l5.1-1.9L12 3z"/><path d="M19 3l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg>
+ AI設定（Gemini API）
+ </button>
  <button id="btnHelp">
  <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
  使い方・Gemini連携
@@ -1556,6 +1781,102 @@ dialog.fb-dialog::backdrop{
  <button class="primary danger" id="dlgYes">OK</button>
  </div>
 </div></div>
+
+
+<dialog id="aiDialog" class="fb-dialog ai-dlg">
+ <div class="fb-dlg-head">
+ <h3>✨ AI設定（Gemini API）</h3>
+ <span class="fb-pill" id="aiStatusPill">未設定</span>
+ </div>
+ <label for="aiApiKey">Gemini API Key</label>
+ <input type="password" id="aiApiKey" placeholder="AIza..." autocomplete="off" autocapitalize="none" spellcheck="false">
+ <label for="aiModel">使用モデル</label>
+ <input type="text" id="aiModel" placeholder="gemini-3.5-flash" autocomplete="off" autocapitalize="none" spellcheck="false">
+ <div class="ai-chips" id="aiModelChips">
+ <button type="button" class="ai-chip" data-ai-model="gemini-3.5-flash">gemini-3.5-flash（標準）</button>
+ <button type="button" class="ai-chip" data-ai-model="gemini-3.8-flash">gemini-3.8-flash（高精度）</button>
+ <button type="button" class="ai-chip" data-ai-model="gemini-3.5-flash-lite">gemini-3.5-flash-lite（軽量）</button>
+ </div>
+ <div class="fb-note" id="aiCfgNote">勉強ログ・自分辞書と同じGemini APIキーをそのまま使えます（端末のlocalStorageにのみ保存）。</div>
+ <div class="fb-grid-btns">
+ <button type="button" class="primary" id="aiSaveBtn">保存する</button>
+ <button type="button" id="aiTestBtn">接続テスト</button>
+ </div>
+ <div class="fb-dlg-foot">
+ <button type="button" class="danger" id="aiClearBtn">キーを消去</button>
+ <span class="sp"></span>
+ <button type="button" id="aiCloseBtn">閉じる</button>
+ </div>
+</dialog>
+
+<dialog id="aiImportDialog" class="fb-dialog ai-dlg">
+ <div class="fb-dlg-head">
+ <h3>✨ AI自動整形（メモ・写真）</h3>
+ </div>
+ <label for="aiImpText">メモ・URL・レシピ文を貼り付け（複数品もOK）</label>
+ <textarea id="aiImpText" placeholder="例：鶏むね1枚、しょうが、酒大1、醤油大1、片栗粉まぶして揚げ焼き。15分くらい。"></textarea>
+ <label>またはレシピ本・手書きメモ・スクショの写真</label>
+ <div class="ai-photo-pick">
+ <img id="aiImpPrev" class="ai-photo-prev" alt="" hidden>
+ <button type="button" id="aiImpPhotoBtn">📷 写真を選ぶ</button>
+ <button type="button" class="danger" id="aiImpPhotoDel" hidden>外す</button>
+ <input type="file" id="aiImpFile" accept="image/*" hidden>
+ </div>
+ <label id="aiImpAppendWrap" style="display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer" hidden>
+ <input type="checkbox" id="aiImpAppend" checked style="width:16px;height:16px;accent-color:var(--acc)">
+ <span>今の入力欄の後ろに <code>---</code> で追記する</span>
+ </label>
+ <div class="ai-status" id="aiImpStatus" hidden></div>
+ <div class="fb-dlg-foot">
+ <button type="button" id="aiImpClose">閉じる</button>
+ <span class="sp"></span>
+ <button type="button" class="primary" id="aiImpRun">✨ レシピ形式に変換</button>
+ </div>
+</dialog>
+
+<dialog id="aiMenuDialog" class="fb-dialog ai-dlg">
+ <div class="fb-dlg-head">
+ <h3>✨ AI献立提案</h3>
+ </div>
+ <div style="font-size:12.5px;color:var(--sub);margin-bottom:4px">選択中の冷蔵庫食材</div>
+ <div class="ai-chips" id="aiMenuIngs"></div>
+ <label for="aiMenuNote">希望・条件（任意）</label>
+ <input type="text" id="aiMenuNote" placeholder="例: 20分以内、子ども向け、汁物も合わせて2〜3品">
+ <div class="ai-status" id="aiMenuStatus" hidden></div>
+ <div class="ai-plan-list" id="aiMenuResults"></div>
+ <div class="fb-dlg-foot">
+ <button type="button" id="aiMenuClose">閉じる</button>
+ <span class="sp"></span>
+ <button type="button" class="primary" id="aiMenuRun">✨ 献立を提案</button>
+ </div>
+</dialog>
+
+<dialog id="aiArrangeDialog" class="fb-dialog ai-dlg">
+ <div class="fb-dlg-head">
+ <h3 id="aiArrTitle">✨ AI代用・アレンジ相談</h3>
+ </div>
+ <div class="ai-chips" id="aiArrChips">
+ <button type="button" class="ai-chip" data-arr-q="調味料の代用を教えて">調味料の代用</button>
+ <button type="button" class="ai-chip" data-arr-q="主な食材を別の食材で代用する案を教えて">食材の代用</button>
+ <button type="button" class="ai-chip" data-arr-q="もっと時短・洗い物を減らすアレンジを教えて">時短アレンジ</button>
+ <button type="button" class="ai-chip" data-arr-q="子ども向け・薄味にする調整ポイントを教えて">子ども・薄味向け</button>
+ <button type="button" class="ai-chip" data-arr-q="作り置き・冷蔵・冷凍保存と温め直しのコツを教えて">作り置き・冷凍のコツ</button>
+ </div>
+ <label for="aiArrInput">相談内容</label>
+ <input type="text" id="aiArrInput" placeholder="例: みりんがないときの代用は？／鶏ももをむね肉にしたい">
+ <div class="ai-status" id="aiArrStatus" hidden></div>
+ <div id="aiArrResultWrap" hidden>
+ <div class="ai-arr-out" id="aiArrResult"></div>
+ <div class="ai-arr-acts">
+ <button type="button" class="soft" id="aiArrAppendMemo">＋ レシピのメモに追記</button>
+ </div>
+ </div>
+ <div class="fb-dlg-foot">
+ <button type="button" id="aiArrClose">閉じる</button>
+ <span class="sp"></span>
+ <button type="button" class="primary" id="aiArrRun">✨ AIに相談する</button>
+ </div>
+</dialog>
 
 <dialog id="syncDialog" class="fb-dialog">
  <div class="fb-dlg-head">
@@ -1764,8 +2085,8 @@ function initData(){
 
 // ---- Automatic Screen Wake Lock in Detail View ----
 function syncWakeLock(){
- var inDetail=$("vDetail").classList.contains("show");
- if(!inDetail||document.visibilityState!=="visible"){
+ var keepAwake=$("vDetail").classList.contains("show")||$("vTimeline").classList.contains("show");
+ if(!keepAwake||document.visibilityState!=="visible"){
  if(wakeLock){try{wakeLock.release()}catch(e){}wakeLock=null}
  return;
  }
@@ -2137,7 +2458,7 @@ function show(id,opts){
  try{history.pushState({view:id,detailId:id==="vDetail"?curDetailId:null,mode:listMode},"")}catch(e){}
  }
  curView=id;
- ["vList","vDetail","vForm","vShop","vHelp","vTrash"].forEach(function(v){$(v).classList.toggle("show",v===id)});
+ ["vList","vDetail","vForm","vShop","vHelp","vTrash","vTimeline"].forEach(function(v){$(v).classList.toggle("show",v===id)});
  document.body.classList.toggle("editing",id==="vForm");
  syncNavHighlight(id);
  renderPlanBar();
@@ -3134,7 +3455,7 @@ function renderDetail(id){
  // Planned Menu Quick Switcher in Detail View
  var validPlans=planIds.map(function(pid){return recipes.find(function(x){return x.id===pid})}).filter(Boolean);
  if(validPlans.length){
- h+='<div class="d-plan-bar"><div class="d-plan-head"><span>📌 作る！リスト（'+validPlans.length+'品）</span></div><div class="d-plan-tabs" id="dPlanTabs">'
+ h+='<div class="d-plan-bar"><div class="d-plan-head"><span>📌 作る！リスト（'+validPlans.length+'品）</span><button type="button" class="ai-mini-btn" id="detailPlanTimelineBtn">✨ 同時調理</button></div><div class="d-plan-tabs" id="dPlanTabs">'
  +validPlans.map(function(pr){
  return '<button type="button" class="d-plan-tab'+(pr.id===r.id?" on":"")+'" data-dplan="'+pr.id+'">'+esc(pr.title)+'</button>';
  }).join("")
@@ -3183,6 +3504,7 @@ function renderDetail(id){
  +'<button class="'+(pinned?"primary":"amber-soft")+'" id="dPlan">'+(pinned?"📌 作る！✓":"📌 作る！")+'</button>'
  +'<button class="soft" id="dCook">✔ 作った！</button>'
  +'<button id="dShop" class="'+(inShop?"soft":"")+'">'+(inShop?"＋ 買い物へ（差分追加）":"＋ 買い物リストへ")+'</button>'
+ +'<button id="dAiArrange" class="ai-soft-btn">✨ AI相談</button>'
  +'</div><div class="meta" id="dCI"></div>';
  if((r.ingredients||[]).length){
  h+='<h3><span>材料</span>';
@@ -3348,7 +3670,11 @@ function renderDetail(id){
  btn.onclick=function(){renderDetail(btn.getAttribute("data-nav-id"));window.scrollTo(0,0)};
  });
  $("dPrint").onclick=function(){window.print()};
- $("dBack").onclick=function(){var nm=isWisdomItem(r)?"wisdom":"recipe",same=(nm===listMode);listMode=nm;renderList();show("vList",{restoreScroll:same})};
+ if($("dAiArrange"))$("dAiArrange").onclick=function(){openAiArrange(r.id)};
+ if($("detailPlanTimelineBtn"))$("detailPlanTimelineBtn").onclick=function(){openTimelineView()};
+ var fromTl=(curView==="vTimeline");
+ if(fromTl)$("dBack").textContent="← タイムライン";
+ $("dBack").onclick=function(){if(fromTl){openTimelineView();return}var nm=isWisdomItem(r)?"wisdom":"recipe",same=(nm===listMode);listMode=nm;renderList();show("vList",{restoreScroll:same})};
  $("dEdit").onclick=function(){openForm(r.id)};
  $("dTxt").onclick=function(){exportFile(safeName(r.title)+".txt",toText(r),"text/plain")};
  $("dDel").onclick=function(){
@@ -3449,14 +3775,47 @@ function renderStapleUI(){
  }).join("");
  }
 }
+var SHOP_AISLE_ORDER=["野菜・果物","肉・魚・卵","豆腐・乳製品・冷蔵","調味料・乾物・缶詰","冷凍・その他"];
+function renderShopRow(x){
+ return '<div class="si'+(x.done?" done":"")+'"><input type="checkbox" data-c="'+x.id+'"'+(x.done?" checked":"")+' aria-label="購入済み"><div class="n" data-toggle="'+x.id+'">'+esc(itemText(x))+(x.from&&x.from.length?'<small>'+esc(x.from.join("、"))+'</small>':"")+'</div><button class="x" data-x="'+x.id+'" aria-label="削除">✕</button></div>';
+}
 function renderShop(){
  renderStapleUI();
  var todo=shop.filter(function(x){return !x.done});
  var done=shop.filter(function(x){return x.done});
- var items=todo.concat(done);
- $("sList").innerHTML=items.length?items.map(function(x){
- return '<div class="si'+(x.done?" done":"")+'"><input type="checkbox" data-c="'+x.id+'"'+(x.done?" checked":"")+' aria-label="購入済み"><div class="n" data-toggle="'+x.id+'">'+esc(itemText(x))+(x.from&&x.from.length?'<small>'+esc(x.from.join("、"))+'</small>':"")+'</div><button class="x" data-x="'+x.id+'" aria-label="削除">✕</button></div>';
- }).join(""):'<div style="padding:24px 8px;text-align:center;color:var(--sub)">買い物リストは空です</div>';
+ if(!todo.length&&!done.length){
+  $("sList").innerHTML='<div style="padding:24px 8px;text-align:center;color:var(--sub)">買い物リストは空です</div>';
+  renderPlanBar();
+  return;
+ }
+ var hasAisle=todo.some(function(x){return !!(x.aisle&&String(x.aisle).trim())});
+ if(!hasAisle){
+  $("sList").innerHTML=todo.concat(done).map(renderShopRow).join("");
+  renderPlanBar();
+  return;
+ }
+ var groups={};
+ todo.forEach(function(x){
+  var a=(x.aisle&&String(x.aisle).trim())||"未分類";
+  if(!groups[a])groups[a]=[];
+  groups[a].push(x);
+ });
+ var keys=Object.keys(groups).sort(function(a,b){
+  var ia=SHOP_AISLE_ORDER.indexOf(a), ib=SHOP_AISLE_ORDER.indexOf(b);
+  if(ia<0)ia=999; if(ib<0)ib=999;
+  if(ia!==ib)return ia-ib;
+  return a.localeCompare(b,"ja");
+ });
+ var out=[];
+ keys.forEach(function(k){
+  out.push('<div class="shop-aisle-head"><span>'+esc(k)+'</span><span>'+groups[k].length+'点</span></div>');
+  groups[k].forEach(function(x){out.push(renderShopRow(x))});
+ });
+ if(done.length){
+  out.push('<div class="shop-aisle-head done-head"><span>購入済み</span><span>'+done.length+'点</span></div>');
+  done.forEach(function(x){out.push(renderShopRow(x))});
+ }
+ $("sList").innerHTML=out.join("");
  renderPlanBar();
 }
 function copyText(t,msg){
@@ -3895,7 +4254,21 @@ $("sList").onclick=function(e){
 };
 $("sClearDone").onclick=function(){shop=shop.filter(function(x){return !x.done});saveShop();updateBadge();renderShop()};
 $("sClearAll").onclick=function(){if(!shop.length){toast("リストは空です");return}ask("買い物リストの品目をすべて削除しますか？","すべて削除",function(){shop=[];saveShop();updateBadge();renderShop();toast("削除しました")})};
-$("sCopy").onclick=function(){var t=shop.filter(function(x){return !x.done}).map(function(x){return "□ "+itemText(x)}).join("\n");if(!t){toast("コピーする品目がありません");return}copyText(t)};
+$("sCopy").onclick=function(){
+ var todo=shop.filter(function(x){return !x.done});
+ if(!todo.length){toast("コピーする品目がありません");return}
+ var hasAisle=todo.some(function(x){return !!(x.aisle&&String(x.aisle).trim())});
+ var t="";
+ if(hasAisle){
+  var g={};
+  todo.forEach(function(x){var a=(x.aisle&&String(x.aisle).trim())||"未分類";if(!g[a])g[a]=[];g[a].push(x)});
+  var ks=Object.keys(g).sort(function(a,b){var ia=SHOP_AISLE_ORDER.indexOf(a),ib=SHOP_AISLE_ORDER.indexOf(b);if(ia<0)ia=999;if(ib<0)ib=999;return ia!==ib?ia-ib:a.localeCompare(b,"ja")});
+  t=ks.map(function(k){return "【"+k+"】\n"+g[k].map(function(x){return "□ "+itemText(x)}).join("\n")}).join("\n\n");
+ }else{
+  t=todo.map(function(x){return "□ "+itemText(x)}).join("\n");
+ }
+ copyText(t);
+};
 var dlgFn=null;
 function ask(msg,label,fn){dlgFn=fn;$("dlgMsg").textContent=msg;$("dlgYes").textContent=label||"OK";$("dlg").hidden=false;$("dlgYes").focus()}
 function closeDlg(){$("dlg").hidden=true;dlgFn=null}
@@ -4598,6 +4971,827 @@ document.addEventListener("focusout",function(){
 });
 
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(e){}
+
+// ============================================================
+// Phase 2 & 3: Gemini REST API Foundation & AI Features (1-5)
+// ============================================================
+var LS_AI_CFG="recipe_book_ai_config";
+var LS_AI_TIMELINE="recipe_book_ai_timeline_cache";
+var AI_DEFAULT_MODEL="gemini-3.5-flash";
+var AI_DISH_COLORS=["#c2542d","#4f7a4c","#c68425","#7d4e7d","#3e6c8c","#a6495c"];
+
+function aiLoadCfg(){
+ try{
+  var raw=localStorage.getItem(LS_AI_CFG);
+  if(!raw)return {apiKey:"",model:AI_DEFAULT_MODEL};
+  var o=JSON.parse(raw)||{};
+  return {
+   apiKey:cleanFbVal(o.apiKey||""),
+   model:cleanFbVal(o.model||"")||AI_DEFAULT_MODEL
+  };
+ }catch(e){return {apiKey:"",model:AI_DEFAULT_MODEL}}
+}
+function aiSaveCfg(cfg){
+ var clean={
+  apiKey:cleanFbVal(cfg.apiKey||""),
+  model:cleanFbVal(cfg.model||"")||AI_DEFAULT_MODEL
+ };
+ try{localStorage.setItem(LS_AI_CFG,JSON.stringify(clean))}catch(e){}
+ return clean;
+}
+function aiHasKey(){return !!aiLoadCfg().apiKey}
+function aiSyncModelChips(curModel){
+ [].slice.call(document.querySelectorAll("#aiModelChips [data-ai-model]")).forEach(function(b){
+  b.classList.toggle("on",b.getAttribute("data-ai-model")===curModel);
+ });
+}
+function aiOpenDialog(){
+ var cfg=aiLoadCfg();
+ $("aiApiKey").value=cfg.apiKey;
+ $("aiModel").value=cfg.model;
+ aiSyncModelChips(cfg.model);
+ var pill=$("aiStatusPill");
+ if(cfg.apiKey){pill.textContent="設定済み";pill.className="fb-pill ok"}
+ else{pill.textContent="未設定";pill.className="fb-pill"}
+ $("aiCfgNote").className="fb-note";
+ $("aiCfgNote").textContent="勉強ログ・自分辞書と同じGemini APIキーをそのまま使えます（端末のlocalStorageにのみ保存）。";
+ $("aiDialog").showModal();
+}
+function aiCloseDialog(){try{$("aiDialog").close()}catch(e){}}
+
+async function callGemini(opts){
+ opts=opts||{};
+ var cfg=aiLoadCfg();
+ if(!cfg.apiKey){
+  aiOpenDialog();
+  throw new Error("先にGemini APIキーを設定してください");
+ }
+ var model=cfg.model||AI_DEFAULT_MODEL;
+ var url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent?key="+encodeURIComponent(cfg.apiKey);
+ var parts=[];
+ if(opts.imageBase64&&opts.imageMime){
+  parts.push({inline_data:{mime_type:opts.imageMime,data:opts.imageBase64}});
+ }
+ parts.push({text:String(opts.prompt||"")});
+ var body={
+  contents:[{role:"user",parts:parts}],
+  generationConfig:{
+   temperature:(typeof opts.temperature==="number")?opts.temperature:0.4,
+   maxOutputTokens:opts.maxOutputTokens||4096
+  }
+ };
+ if(opts.systemInstruction){
+  body.systemInstruction={parts:[{text:String(opts.systemInstruction)}]};
+ }
+ if(opts.jsonMode){
+  body.generationConfig.responseMimeType="application/json";
+ }
+ var res;
+ try{
+  res=await fetch(url,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(body)
+  });
+ }catch(netErr){
+  throw new Error("通信に失敗しました。ネット接続を確認してください。");
+ }
+ var data=null;
+ try{data=await res.json()}catch(e){}
+ if(!res.ok){
+  var msg=(data&&data.error&&data.error.message)?data.error.message:("HTTP "+res.status);
+  if(res.status===400||res.status===403)throw new Error("APIキーまたは権限エラーです。設定画面でキーを確認してください。（"+msg+"）");
+  if(res.status===404)throw new Error("指定モデル「"+model+"」が見つかりません。AI設定でモデルを変更してください。");
+  if(res.status===429)throw new Error("リクエスト上限に達しました。少し時間をおいてから再試行してください。");
+  throw new Error("Gemini APIエラー: "+msg);
+ }
+ var cand=data&&data.candidates&&data.candidates[0];
+ if(!cand||!cand.content||!cand.content.parts){
+  throw new Error("AIからの応答が空でした。表現を変えて再試行してください。");
+ }
+ var txt=cand.content.parts.filter(function(p){return !p.thought}).map(function(p){return p.text||""}).join("").trim();
+ if(!txt)throw new Error("AIからのテキスト応答を取得できませんでした。");
+ if(cand.finishReason==="MAX_TOKENS"&&opts.jsonMode){
+  throw new Error("応答が途中で切れました。品数を減らすか再試行してください。");
+ }
+ return txt;
+}
+
+function parseAiJson(raw){
+ var s=String(raw||"").trim();
+ s=s.replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"").trim();
+ try{return JSON.parse(s)}catch(e){}
+ var i1=s.indexOf("{"), i2=s.lastIndexOf("}");
+ if(i1>=0&&i2>i1){
+  try{return JSON.parse(s.slice(i1,i2+1))}catch(e2){}
+ }
+ var a1=s.indexOf("["), a2=s.lastIndexOf("]");
+ if(a1>=0&&a2>a1){
+  try{return JSON.parse(s.slice(a1,a2+1))}catch(e3){}
+ }
+ throw new Error("AIの応答データを読み取れませんでした。もう一度お試しください。");
+}
+
+function resizeImageToBase64(file,maxDim){
+ maxDim=maxDim||1280;
+ return new Promise(function(resolve,reject){
+  var reader=new FileReader();
+  reader.onerror=function(){reject(new Error("画像の読み込みに失敗しました"))};
+  reader.onload=function(){
+   var img=new Image();
+   img.onerror=function(){reject(new Error("画像の解析に失敗しました"))};
+   img.onload=function(){
+    var w=img.width, h=img.height;
+    if(w>maxDim||h>maxDim){
+     if(w>=h){h=Math.round(h*(maxDim/w));w=maxDim}
+     else{w=Math.round(w*(maxDim/h));h=maxDim}
+    }
+    var cv=document.createElement("canvas");
+    cv.width=w;cv.height=h;
+    cv.getContext("2d").drawImage(img,0,0,w,h);
+    var dataUrl=cv.toDataURL("image/jpeg",0.82);
+    var b64=dataUrl.split(",")[1]||"";
+    resolve({base64:b64,mime:"image/jpeg",previewUrl:dataUrl});
+   };
+   img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
+}
+
+// AI Settings dialog wiring
+$("btnAiConfig").onclick=function(){$("sheet").hidden=true;aiOpenDialog()};
+$("aiModelChips").onclick=function(e){
+ var b=e.target.closest("[data-ai-model]");if(!b)return;
+ var m=b.getAttribute("data-ai-model");
+ $("aiModel").value=m;aiSyncModelChips(m);
+};
+$("aiModel").oninput=function(){aiSyncModelChips(cleanFbVal(this.value))};
+$("aiSaveBtn").onclick=function(){
+ var cfg=aiSaveCfg({apiKey:$("aiApiKey").value,model:$("aiModel").value});
+ $("aiApiKey").value=cfg.apiKey;$("aiModel").value=cfg.model;
+ aiSyncModelChips(cfg.model);
+ var pill=$("aiStatusPill");
+ if(cfg.apiKey){pill.textContent="設定済み";pill.className="fb-pill ok"}
+ else{pill.textContent="未設定";pill.className="fb-pill"}
+ toast("AI設定を保存しました");
+};
+$("aiTestBtn").onclick=async function(){
+ var cfg=aiSaveCfg({apiKey:$("aiApiKey").value,model:$("aiModel").value});
+ var note=$("aiCfgNote"), pill=$("aiStatusPill");
+ if(!cfg.apiKey){note.className="fb-note err";note.textContent="先にGemini APIキーを入力してください。";return}
+ pill.textContent="確認中...";pill.className="fb-pill syncing";
+ note.className="fb-note";note.textContent="Gemini APIへ接続テスト中...";
+ try{
+  var reply=await callGemini({prompt:"OKとだけ短く返答してください。",maxOutputTokens:32,temperature:0});
+  pill.textContent="接続OK";pill.className="fb-pill ok";
+  note.className="fb-note";note.textContent="接続に成功しました（モデル: "+cfg.model+" / 応答: "+reply.slice(0,20)+"）";
+ }catch(err){
+  pill.textContent="エラー";pill.className="fb-pill err";
+  note.className="fb-note err";note.textContent=err.message||String(err);
+ }
+};
+$("aiClearBtn").onclick=function(){
+ aiSaveCfg({apiKey:"",model:AI_DEFAULT_MODEL});
+ $("aiApiKey").value="";$("aiModel").value=AI_DEFAULT_MODEL;
+ aiSyncModelChips(AI_DEFAULT_MODEL);
+ $("aiStatusPill").textContent="未設定";$("aiStatusPill").className="fb-pill";
+ $("aiCfgNote").className="fb-note";$("aiCfgNote").textContent="APIキーを消去しました。";
+ toast("APIキーを消去しました");
+};
+$("aiCloseBtn").onclick=aiCloseDialog;
+$("aiDialog").onclick=function(e){if(e.target===this)aiCloseDialog()};
+
+// ============================================================
+// Feature 1: メモ・写真からのワンタップ登録 (#aiImportDialog)
+// ============================================================
+var aiImpImgData=null;
+function resetAiImpPhoto(){
+ aiImpImgData=null;
+ $("aiImpPrev").hidden=true;$("aiImpPrev").src="";
+ $("aiImpPhotoDel").hidden=true;
+ $("aiImpPhotoBtn").textContent="📷 写真を選ぶ";
+ $("aiImpFile").value="";
+}
+$("btnAiImport").onclick=function(){
+ $("aiImpText").value="";
+ resetAiImpPhoto();
+ $("aiImpStatus").hidden=true;
+ var hasExisting=!!$("fText").value.trim()&&!editing;
+ $("aiImpAppendWrap").hidden=!hasExisting;
+ $("aiImpAppend").checked=hasExisting;
+ $("aiImportDialog").showModal();
+};
+$("aiImpPhotoBtn").onclick=function(){$("aiImpFile").click()};
+$("aiImpPhotoDel").onclick=resetAiImpPhoto;
+$("aiImpFile").onchange=async function(){
+ var f=this.files&&this.files[0];if(!f)return;
+ try{
+  var r=await resizeImageToBase64(f,1280);
+  aiImpImgData=r;
+  $("aiImpPrev").src=r.previewUrl;$("aiImpPrev").hidden=false;
+  $("aiImpPhotoDel").hidden=false;
+  $("aiImpPhotoBtn").textContent="📷 写真を変更";
+ }catch(err){
+  toast(err.message||"画像を読み込めませんでした");
+ }
+};
+$("aiImpClose").onclick=function(){try{$("aiImportDialog").close()}catch(e){}};
+$("aiImportDialog").onclick=function(e){if(e.target===this)try{this.close()}catch(er){}};
+$("aiImpRun").onclick=async function(){
+ var rawText=$("aiImpText").value.trim();
+ if(!rawText&&!aiImpImgData){
+  $("aiImpStatus").hidden=false;$("aiImpStatus").className="ai-status err";
+  $("aiImpStatus").textContent="メモを入力するか、写真を選んでください。";
+  return;
+ }
+ var st=$("aiImpStatus"), btn=$("aiImpRun");
+ st.hidden=false;st.className="ai-status loading";
+ st.textContent="✨ レシピ形式に整形しています...";
+ btn.disabled=true;
+ try{
+  var sys=[
+   "あなたは料理レシピ整理のアシスタントです。入力されたメモ・文章・写真からレシピ帖アプリの専用テキスト形式に正確に整形してください。",
+   "コードブロック(```)や前置き・解説は一切書かず、レシピ本文のみを出力してください。",
+   "【出力ルール】",
+   "・1行目: 料理名（または知恵袋のタイトル）のみ",
+   "・2行目以降: 分量: 〇人分 / 調理時間: 〇分 / タグ: ジャンル1, ジャンル2（分かる範囲で補完）",
+   "・タグ候補: 主菜, 副菜, 汁物, ご飯・麺, 作り置き・弁当, おやつ, たれ・調味料, 薬味・トッピング, 炊飯・下ごしらえ, 保存・代用",
+   "・【材料】見出しの下に「食材名 分量」を1行ずつ（グループがある場合は【たれ】など）",
+   "・【作り方】見出しの下に「1. 手順」の番号付きリスト（火加減や分数が分かれば明記）",
+   "・【メモ】コツやポイントがあれば記載",
+   "・複数のレシピが含まれる場合は --- の1行で区切って全件出力"
+  ].join("\n");
+  var prompt=rawText?("以下の内容（および添付画像があれば画像）をレシピ帖形式に整形してください。\n\n"+rawText):"添付画像のレシピを読み取り、レシピ帖形式に整形してください。";
+  var out=await callGemini({
+   systemInstruction:sys,
+   prompt:prompt,
+   imageBase64:aiImpImgData?aiImpImgData.base64:null,
+   imageMime:aiImpImgData?aiImpImgData.mime:null,
+   maxOutputTokens:4096,
+   temperature:0.25
+  });
+  out=out.replace(/^```(?:text|markdown)?\s*/i,"").replace(/\s*```$/,"").trim();
+  var ta=$("fText");
+  if(!$("aiImpAppendWrap").hidden&&$("aiImpAppend").checked&&ta.value.trim()){
+   ta.value=ta.value.replace(/\s*$/,"")+"\n---\n"+out;
+  }else{
+   ta.value=out;
+  }
+  updateFormPreview();
+  try{$("aiImportDialog").close()}catch(e){}
+  toast("レシピ形式に整形しました");
+ }catch(err){
+  st.hidden=false;st.className="ai-status err";
+  st.textContent=err.message||String(err);
+ }finally{
+  btn.disabled=false;
+ }
+};
+
+// ============================================================
+// Feature 2: 冷蔵庫食材×登録レシピの献立提案 (#aiMenuDialog)
+// ============================================================
+function buildLightRecipeIndex(focusIngs){
+ var list=recipes.filter(function(r){return !isWisdomItem(r)});
+ var scored=list.map(function(r){
+  var ings=(r.ingredients||[]).filter(function(l){return !isIngGroup(l)}).map(function(l){
+   var sp=String(l).search(/[ 　]/);
+   return sp>0?String(l).slice(0,sp):String(l);
+  }).slice(0,6);
+  var matchCnt=0;
+  var blob=(r.title+" "+ings.join(" ")).toLowerCase();
+  (focusIngs||[]).forEach(function(fi){
+   if(fi&&blob.indexOf(fi.toLowerCase())>=0)matchCnt++;
+  });
+  return {
+   score:matchCnt*10+(r.fav?2:0),
+   item:{id:r.id,title:r.title,cats:getRecipeCats(r).slice(0,2),time:r.time||"",ings:ings}
+  };
+ });
+ scored.sort(function(a,b){return b.score-a.score});
+ return scored.slice(0,120).map(function(x){return x.item});
+}
+
+$("ingAiBtn").onclick=function(){
+ var wrap=$("aiMenuIngs");
+ if(selectedIngs.length){
+  wrap.innerHTML=selectedIngs.map(function(x){return '<span class="ai-chip on">'+esc(x)+'</span>'}).join("");
+ }else{
+  wrap.innerHTML='<span class="meta" style="margin:0">食材未選択（登録レシピ全体からバランスよく提案します）</span>';
+ }
+ $("aiMenuStatus").hidden=true;
+ $("aiMenuDialog").showModal();
+};
+$("aiMenuClose").onclick=function(){try{$("aiMenuDialog").close()}catch(e){}};
+$("aiMenuDialog").onclick=function(e){if(e.target===this)try{this.close()}catch(er){}};
+
+$("aiMenuRun").onclick=async function(){
+ var idx=buildLightRecipeIndex(selectedIngs);
+ if(!idx.length){
+  $("aiMenuStatus").hidden=false;$("aiMenuStatus").className="ai-status err";
+  $("aiMenuStatus").textContent="登録されているレシピがありません。先にレシピを登録してください。";
+  return;
+ }
+ var st=$("aiMenuStatus"), resBox=$("aiMenuResults"), btn=$("aiMenuRun");
+ st.hidden=false;st.className="ai-status loading";
+ st.textContent="✨ 登録レシピから献立を考えています...";
+ btn.disabled=true;
+ try{
+  var note=$("aiMenuNote").value.trim();
+  var prompt=[
+   "ユーザーの冷蔵庫にある食材と登録レシピ一覧をもとに、おすすめの献立を2〜3パターン提案してください。",
+   "【冷蔵庫の食材】"+(selectedIngs.length?selectedIngs.join("、"):"指定なし"),
+   "【希望・条件】"+(note||"指定なし（主菜＋副菜や汁物などバランス重視）"),
+   "【登録レシピ一覧(JSON)】",
+   JSON.stringify(idx),
+   "【出力JSON形式】",
+   '{"plans":[{"name":"献立タイトル","totalTime":"約30分","reason":"食材活用やバランスの理由（1〜2文）","recipes":[{"id":"登録レシピのid（登録外のおすすめ一品なら空文字）","title":"料理名","role":"主菜/副菜/汁物など"}]}]}',
+   "必ず登録レシピ一覧のidをそのまま使い、可能な限り登録レシピを組み合わせてください。"
+  ].join("\n");
+  var raw=await callGemini({
+   prompt:prompt,
+   jsonMode:true,
+   maxOutputTokens:2500,
+   temperature:0.5
+  });
+  var data=parseAiJson(raw);
+  var plans=(data&&Array.isArray(data.plans))?data.plans:[];
+  if(!plans.length)throw new Error("献立の提案を生成できませんでした。");
+  st.hidden=true;
+  resBox.innerHTML=plans.map(function(p,pi){
+   var dishes=Array.isArray(p.recipes)?p.recipes:[];
+   var validIds=dishes.map(function(d){return d.id}).filter(function(id){return id&&recipes.some(function(r){return r.id===id})});
+   return '<div class="ai-plan-card">'
+    +'<div class="ai-plan-head"><span class="ai-plan-title">'+esc(p.name||("献立案"+(pi+1)))+'</span>'
+    +(p.totalTime?'<span class="ai-plan-time">'+esc(p.totalTime)+'</span>':'')+'</div>'
+    +(p.reason?'<div class="ai-plan-reason">'+esc(p.reason)+'</div>':'')
+    +'<div class="ai-plan-dishes">'+dishes.map(function(d){
+     var exists=d.id&&recipes.some(function(r){return r.id===d.id});
+     var lbl=(d.role?d.role+"：":"")+d.title;
+     if(exists)return '<button type="button" class="ai-plan-dish" data-ai-open="'+esc(d.id)+'">📖 '+esc(lbl)+'</button>';
+     return '<span class="ai-plan-dish extra">＋ '+esc(lbl)+'</span>';
+    }).join("")+'</div>'
+    +(validIds.length?'<div class="ai-plan-acts"><button type="button" class="primary" data-ai-pin="'+esc(validIds.join(","))+'">📌 作る！にまとめて追加（'+validIds.length+'品）</button></div>':'')
+    +'</div>';
+  }).join("");
+ }catch(err){
+  st.hidden=false;st.className="ai-status err";
+  st.textContent=err.message||String(err);
+ }finally{
+  btn.disabled=false;
+ }
+};
+
+$("aiMenuResults").onclick=function(e){
+ var openBtn=e.target.closest("[data-ai-open]");
+ if(openBtn){
+  var rid=openBtn.getAttribute("data-ai-open");
+  try{$("aiMenuDialog").close()}catch(er){}
+  renderDetail(rid);
+  return;
+ }
+ var pinBtn=e.target.closest("[data-ai-pin]");
+ if(pinBtn){
+  var ids=pinBtn.getAttribute("data-ai-pin").split(",").filter(Boolean);
+  var added=0;
+  ids.forEach(function(id){
+   if(planIds.indexOf(id)<0&&recipes.some(function(r){return r.id===id})){
+    planIds.push(id);added++;
+   }
+  });
+  savePlan();renderPlanBar();renderList();
+  try{$("aiMenuDialog").close()}catch(er){}
+  toast(added?added+"品を「作る！」に追加しました":"すでに「作る！」に入っています","同時調理を見る",function(){openTimelineView()});
+ }
+};
+
+// ============================================================
+// Feature 3: レシピ詳細での代用・アレンジ相談 (#aiArrangeDialog)
+// ============================================================
+var aiArrRecipeId=null, aiArrLastQ="", aiArrLastAns="";
+function openAiArrange(recipeId){
+ var r=recipes.find(function(x){return x.id===recipeId});
+ if(!r)return;
+ aiArrRecipeId=r.id;aiArrLastQ="";aiArrLastAns="";
+ $("aiArrTitle").textContent="✨ AI相談："+r.title;
+ $("aiArrInput").value="";
+ $("aiArrStatus").hidden=true;
+ $("aiArrResultWrap").hidden=true;
+ $("aiArrResult").textContent="";
+ $("aiArrangeDialog").showModal();
+}
+$("aiArrChips").onclick=function(e){
+ var b=e.target.closest("[data-arr-q]");if(!b)return;
+ $("aiArrInput").value=b.getAttribute("data-arr-q");
+ $("aiArrRun").click();
+};
+$("aiArrClose").onclick=function(){try{$("aiArrangeDialog").close()}catch(e){}};
+$("aiArrangeDialog").onclick=function(e){if(e.target===this)try{this.close()}catch(er){}};
+$("aiArrInput").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();$("aiArrRun").click()}};
+
+$("aiArrRun").onclick=async function(){
+ var r=recipes.find(function(x){return x.id===aiArrRecipeId});
+ if(!r)return;
+ var q=$("aiArrInput").value.trim();
+ if(!q){
+  $("aiArrStatus").hidden=false;$("aiArrStatus").className="ai-status err";
+  $("aiArrStatus").textContent="上のチップを選ぶか、相談内容を入力してください。";
+  return;
+ }
+ var st=$("aiArrStatus"), btn=$("aiArrRun");
+ st.hidden=false;st.className="ai-status loading";
+ st.textContent="✨ アレンジ案を考えています...";
+ $("aiArrResultWrap").hidden=true;
+ btn.disabled=true;
+ try{
+  var sess=cookSession[r.id], base=baseServ(r.servings), unit=servUnit(r.servings);
+  var f=(sess&&sess.cur&&base)?sess.cur/base:1;
+  var curServ=(sess&&sess.cur&&base)?(sess.cur+unit):(r.servings||"");
+  var ings=(r.ingredients||[]).map(function(l){return isIngGroup(l)?l:scaleText(l,f)}).join("\n");
+  var steps=(r.steps||[]).map(function(s,i){return (i+1)+". "+s}).join("\n");
+  var prompt=[
+   "以下のレシピについて、ユーザーの相談に簡潔・実践的に答えてください（箇条書き中心、見出しや装飾記号は控えめに、そのままメモに貼れる読みやすさで）。",
+   "【料理名】"+r.title,
+   curServ?("【分量】"+curServ):"",
+   "【材料】\n"+(ings||"記載なし"),
+   "【作り方】\n"+(steps||"記載なし"),
+   r.memo?("【メモ】\n"+r.memo):"",
+   "\n【相談内容】\n"+q
+  ].filter(Boolean).join("\n");
+  var ans=await callGemini({prompt:prompt,maxOutputTokens:1400,temperature:0.45});
+  aiArrLastQ=q;aiArrLastAns=ans;
+  st.hidden=true;
+  $("aiArrResult").textContent=ans;
+  $("aiArrResultWrap").hidden=false;
+ }catch(err){
+  st.hidden=false;st.className="ai-status err";
+  st.textContent=err.message||String(err);
+ }finally{
+  btn.disabled=false;
+ }
+};
+
+$("aiArrAppendMemo").onclick=function(){
+ var r=recipes.find(function(x){return x.id===aiArrRecipeId});
+ if(!r||!aiArrLastAns)return;
+ var block="[AI相談: "+aiArrLastQ+"]\n"+aiArrLastAns;
+ r.memo=r.memo?(r.memo.replace(/\s*$/,"")+"\n\n"+block):block;
+ r.updated=Date.now();
+ save();
+ try{$("aiArrangeDialog").close()}catch(e){}
+ renderDetail(r.id);
+ toast("レシピのメモに追記しました");
+};
+
+// ============================================================
+// Feature 4 (PRIORITY): 同時調理タイムライン＋内蔵タイマー連動 (#vTimeline)
+// ============================================================
+var tlState={
+ key:"",
+ conds:{stove2:true,stove1:false,microwave:true,lessWash:false},
+ note:"",
+ data:null,
+ prepDone:{},
+ stepDone:{}
+};
+
+function tlLoadCache(){
+ try{
+  var raw=localStorage.getItem(LS_AI_TIMELINE);
+  if(!raw)return;
+  var o=JSON.parse(raw);
+  if(o&&typeof o==="object"){
+   tlState.key=o.key||"";
+   if(o.conds)tlState.conds=Object.assign({stove2:true,stove1:false,microwave:true,lessWash:false},o.conds);
+   tlState.note=o.note||"";
+   tlState.data=o.data||null;
+   tlState.prepDone=o.prepDone||{};
+   tlState.stepDone=o.stepDone||{};
+  }
+ }catch(e){}
+}
+function tlSaveCache(){
+ try{localStorage.setItem(LS_AI_TIMELINE,JSON.stringify(tlState))}catch(e){}
+}
+function tlValidPlans(){
+ return planIds.map(function(id){return recipes.find(function(r){return r.id===id})}).filter(Boolean);
+}
+function tlCurrentKey(list){
+ return list.map(function(r){
+  var st=cookSession[r.id];
+  return r.id+":"+(st&&st.cur?st.cur:"");
+ }).join("|");
+}
+function tlColorMap(list){
+ var m={};
+ list.forEach(function(r,i){m[r.title]=AI_DISH_COLORS[i%AI_DISH_COLORS.length]});
+ return m;
+}
+function tlFindColor(dishName,cmap){
+ if(!dishName)return "#8a7a6e";
+ if(cmap[dishName])return cmap[dishName];
+ var ks=Object.keys(cmap);
+ for(var i=0;i<ks.length;i++){
+  if(dishName.indexOf(ks[i])>=0||ks[i].indexOf(dishName)>=0)return cmap[ks[i]];
+ }
+ return "#8a7a6e";
+}
+function tlFmtSec(sec){
+ sec=Math.max(1,Math.round(Number(sec)||0));
+ var m=Math.floor(sec/60), s=sec%60;
+ if(m&&s)return m+"分"+s+"秒";
+ if(m)return m+"分";
+ return s+"秒";
+}
+function tlSyncCondChips(){
+ [].slice.call(document.querySelectorAll("#tlConds [data-tl-cond]")).forEach(function(b){
+  var k=b.getAttribute("data-tl-cond");
+  b.classList.toggle("on",!!tlState.conds[k]);
+ });
+ $("tlNote").value=tlState.note||"";
+}
+function renderTimelineView(){
+ var list=tlValidPlans();
+ var cmap=tlColorMap(list);
+ var curKey=tlCurrentKey(list);
+ tlSyncCondChips();
+ var dishesEl=$("tlDishes"), bodyEl=$("tlBody"), stEl=$("tlStatus");
+ if(!list.length){
+  dishesEl.innerHTML='<span class="meta" style="margin:0">「作る！」リストに料理が選ばれていません。レシピ一覧や詳細画面から「📌 作る！」で追加してください。</span>';
+  $("tlGenBtn").disabled=true;
+  $("tlRegenBtn").hidden=true;
+  $("tlResetChk").hidden=true;
+  bodyEl.innerHTML="";
+  return;
+ }
+ $("tlGenBtn").disabled=false;
+ dishesEl.innerHTML=list.map(function(r){
+  var col=cmap[r.title];
+  var st=cookSession[r.id], base=baseServ(r.servings), unit=servUnit(r.servings);
+  var sv=(st&&st.cur&&base&&st.cur!==base)?("（"+st.cur+unit+"）"):"";
+  return '<button type="button" class="tl-dish-pill" data-tl-open="'+esc(r.id)+'"><span class="tl-dot" style="background:'+col+'"></span>'+esc(r.title+sv)+'</button>';
+ }).join("");
+
+ var hasMatch=!!(tlState.data&&tlState.key===curKey);
+ $("tlRegenBtn").hidden=!hasMatch;
+ $("tlResetChk").hidden=!hasMatch;
+ if(!hasMatch){
+  if(tlState.data&&tlState.key&&tlState.key!==curKey){
+   stEl.hidden=false;stEl.className="ai-status";
+   stEl.textContent="「作る！」リストの内容が変わりました。「✨ 作成」をタップして新しいタイムラインを作成してください。";
+  }else{
+   stEl.hidden=true;
+  }
+  bodyEl.innerHTML='<div class="empty" style="padding:28px 14px"><p style="margin:0">条件を選んで「✨ 作成」を押すと、'+list.length+'品を効率よく同時に仕上げるタイムラインとタイマーボタンを生成します。</p></div>';
+  return;
+ }
+ stEl.hidden=true;
+ var d=tlState.data;
+ var preps=Array.isArray(d.prep)?d.prep:[];
+ var steps=Array.isArray(d.steps)?d.steps:[];
+ var doneCnt=0, curStepIdx=-1;
+ steps.forEach(function(_,i){
+  if(tlState.stepDone[i])doneCnt++;
+  else if(curStepIdx<0)curStepIdx=i;
+ });
+
+ var h='<div class="tl-summary"><div class="tl-sum-top">';
+ if(d.totalMinutes)h+='<span class="tl-badge">合計目安 約'+esc(String(d.totalMinutes))+'分</span>';
+ h+='<span class="tl-badge prog">進行 '+doneCnt+' / '+steps.length+'</span>';
+ if(doneCnt===steps.length&&steps.length>0)h+='<span class="tl-badge" style="background:#4f7a4c">🎉 全工程完了！</span>';
+ h+='</div>';
+ if(d.summary)h+='<p class="tl-sum-txt">'+esc(d.summary)+'</p>';
+ h+='</div>';
+
+ if(preps.length){
+  h+='<div class="tl-sec-title"><span>🔪 下ごしらえチェック</span><span class="meta" style="margin:0">'+preps.length+'件</span></div>';
+  h+='<div class="tl-prep-list">'+preps.map(function(p,pi){
+   var isDone=!!tlState.prepDone[pi];
+   var col=tlFindColor(p.dish,cmap);
+   return '<label class="tl-prep-item'+(isDone?" done":"")+'">'
+    +'<input type="checkbox" data-tl-prep="'+pi+'"'+(isDone?" checked":"")+'>'
+    +'<div>'+(p.dish?'<span class="tl-prep-dish"><span class="tl-dot" style="background:'+col+'"></span>'+esc(p.dish)+'</span>':'')
+    +'<span>'+esc(p.text||"")+'</span></div></label>';
+  }).join("")+'</div>';
+ }
+
+ if(steps.length){
+  h+='<div class="tl-sec-title"><span>⏱ 同時進行タイムライン</span><span class="meta" style="margin:0">タップで完了チェック</span></div>';
+  h+='<div class="tl-steps">'+steps.map(function(s,si){
+   var isDone=!!tlState.stepDone[si];
+   var isCur=(si===curStepIdx);
+   var col=tlFindColor(s.dish,cmap);
+   var tSec=Number(s.timerSec)||0;
+   return '<div class="tl-step'+(isDone?" done":"")+(isCur?" cur":"")+'" data-tl-step="'+si+'">'
+    +'<div class="tl-step-top">'
+    +(s.at?'<span class="tl-at">'+esc(s.at)+'</span>':'')
+    +(s.dish?'<span class="tl-dish-tag"><span class="tl-dot" style="background:'+col+'"></span>'+esc(s.dish)+'</span>':'')
+    +(s.parallel?'<span class="tl-par-badge">並行</span>':'')
+    +'<span class="tl-step-check">'+(isDone?"✔ 完了":(isCur?"▶ 次はこれ":""))+'</span>'
+    +'</div>'
+    +'<div class="tl-step-action">'+esc(s.action||"")+'</div>'
+    +(s.detail?'<div class="tl-step-detail">'+linkifyTimes(esc(s.detail))+'</div>':'')
+    +(tSec>0?'<div class="tl-timer-row"><button type="button" class="tl-timer-btn" data-tl-timer="'+Math.round(tSec)+'">⏱ '+esc(tlFmtSec(tSec))+' タイマー開始</button>'+(s.timerLabel?'<span class="tl-timer-lbl">'+esc(s.timerLabel)+'</span>':'')+'</div>':'')
+    +'</div>';
+  }).join("")+'</div>';
+ }
+ bodyEl.innerHTML=h;
+}
+
+function openTimelineView(){
+ renderTimelineView();
+ show("vTimeline");
+}
+
+async function generateTimeline(){
+ var list=tlValidPlans();
+ if(!list.length){toast("「作る！」リストに料理を追加してください");return}
+ tlState.note=$("tlNote").value.trim();
+ tlSaveCache();
+ var stEl=$("tlStatus"), genBtn=$("tlGenBtn"), regBtn=$("tlRegenBtn");
+ stEl.hidden=false;stEl.className="ai-status loading";
+ stEl.textContent="✨ "+list.length+"品の同時調理タイムラインを計算しています...";
+ genBtn.disabled=true;regBtn.disabled=true;
+ try{
+  var condLabels=[];
+  if(tlState.conds.stove2)condLabels.push("コンロ2口");
+  if(tlState.conds.stove1)condLabels.push("コンロ1口のみ");
+  if(tlState.conds.microwave)condLabels.push("電子レンジ併用OK");
+  if(tlState.conds.lessWash)condLabels.push("洗い物・フライパンの使い回しを最小限に");
+
+  var payload=list.map(function(r){
+   var sess=cookSession[r.id], base=baseServ(r.servings), unit=servUnit(r.servings);
+   var f=(sess&&sess.cur&&base)?sess.cur/base:1;
+   var sv=(sess&&sess.cur&&base)?(sess.cur+unit):(r.servings||"");
+   return {
+    title:r.title,
+    servings:sv,
+    time:r.time||"",
+    ingredients:(r.ingredients||[]).map(function(l){return isIngGroup(l)?l:scaleText(l,f)}),
+    steps:r.steps||[],
+    memo:r.memo||""
+   };
+  });
+
+  var prompt=[
+   "あなたは段取り上手な家庭料理のプロです。以下の料理を効率よく同時進行で作るためのタイムラインを作成してください。",
+   "【調理環境・条件】"+(condLabels.length?condLabels.join("、"):"標準"),
+   tlState.note?("【ユーザー要望】"+tlState.note):"",
+   "【作る料理(JSON)】",
+   JSON.stringify(payload),
+   "【重要ルール】",
+   "・下ごしらえ（切る・混ぜる・計量など）は最初に prep にまとめる",
+   "・steps は開始からの経過時刻 at（00:00, 03:00 など）順に並べ、焼き時間・煮込み時間・レンチン待ち時間などの裏で別料理を進める段取りにする",
+   "・加熱や放置でタイマーを使う工程には必ず timerSec（秒数、整数）と timerLabel（短い用途名）を入れる。タイマー不要の工程は timerSec: 0 にする",
+   "・dish には元の料理タイトルをそのまま使う（複数にまたがる場合は「同時進行」でも可）",
+   "・コンロ口数の制約を厳守する",
+   "【出力JSON形式】",
+   '{"totalMinutes":30,"summary":"全体の段取りポイント（1〜2文）","prep":[{"dish":"料理名","text":"下ごしらえ内容"}],"steps":[{"at":"00:00","dish":"料理名","action":"短い見出し","detail":"具体的な手順（火加減・分量・並行のコツ）","timerSec":300,"timerLabel":"中火で蒸し焼き","parallel":false}]}'
+  ].filter(Boolean).join("\n");
+
+  var raw=await callGemini({
+   prompt:prompt,
+   jsonMode:true,
+   maxOutputTokens:4096,
+   temperature:0.3
+  });
+  var data=parseAiJson(raw);
+  if(!data||!Array.isArray(data.steps)||!data.steps.length){
+   throw new Error("タイムラインを生成できませんでした。もう一度お試しください。");
+  }
+  tlState.key=tlCurrentKey(list);
+  tlState.data=data;
+  tlState.prepDone={};
+  tlState.stepDone={};
+  tlSaveCache();
+  renderTimelineView();
+  toast("同時調理タイムラインを作成しました");
+ }catch(err){
+  stEl.hidden=false;stEl.className="ai-status err";
+  stEl.textContent=err.message||String(err);
+ }finally{
+  genBtn.disabled=false;regBtn.disabled=false;
+ }
+}
+
+$("planTimelineBtn").onclick=openTimelineView;
+$("listPlanTimelineBtn").onclick=openTimelineView;
+$("tlBack").onclick=function(){goBack()};
+$("tlGenBtn").onclick=generateTimeline;
+$("tlRegenBtn").onclick=generateTimeline;
+$("tlResetChk").onclick=function(){
+ tlState.prepDone={};tlState.stepDone={};
+ tlSaveCache();renderTimelineView();
+ toast("チェックをリセットしました");
+};
+$("tlConds").onclick=function(e){
+ var b=e.target.closest("[data-tl-cond]");if(!b)return;
+ var k=b.getAttribute("data-tl-cond");
+ if(k==="stove2"){tlState.conds.stove2=true;tlState.conds.stove1=false}
+ else if(k==="stove1"){tlState.conds.stove1=true;tlState.conds.stove2=false}
+ else{tlState.conds[k]=!tlState.conds[k]}
+ tlSyncCondChips();tlSaveCache();
+};
+$("tlDishes").onclick=function(e){
+ var b=e.target.closest("[data-tl-open]");if(!b)return;
+ renderDetail(b.getAttribute("data-tl-open"));
+};
+$("tlBody").onchange=function(e){
+ var pi=e.target.getAttribute("data-tl-prep");
+ if(pi!==null){
+  tlState.prepDone[pi]=e.target.checked;
+  tlSaveCache();renderTimelineView();
+ }
+};
+$("tlBody").onclick=function(e){
+ var tbtn=e.target.closest("[data-tl-timer]");
+ if(tbtn){
+  e.stopPropagation();
+  var sec=parseInt(tbtn.getAttribute("data-tl-timer"),10);
+  if(sec>0)startTimer(sec);
+  return;
+ }
+ var inlineT=e.target.closest(".t-chip");
+ if(inlineT){
+  e.stopPropagation();
+  var s2=parseInt(inlineT.getAttribute("data-sec"),10);
+  if(s2>0)startTimer(s2);
+  return;
+ }
+ var card=e.target.closest("[data-tl-step]");
+ if(card){
+  var si=card.getAttribute("data-tl-step");
+  tlState.stepDone[si]=!tlState.stepDone[si];
+  tlSaveCache();renderTimelineView();
+ }
+};
+
+// ============================================================
+// Feature 5: 買い物リストの売り場別整理＆表記ゆれ統合 (#sAiSort)
+// ============================================================
+$("sAiSort").onclick=async function(){
+ var todo=shop.filter(function(x){return !x.done});
+ if(!todo.length){toast("整理する未購入品目がありません");return}
+ var btn=$("sAiSort"), origTxt=btn.textContent;
+ btn.disabled=true;btn.textContent="✨ 整理中...";
+ try{
+  var inputItems=todo.map(function(x){
+   return {name:x.name,qty:x.qty||0,unit:x.unit||"",text:itemText(x),from:x.from||[]};
+  });
+  var prompt=[
+   "以下の買い物リスト（未購入品目）を、スーパーの売り場別に分類し、表記ゆれや重複品目を統合してください。",
+   "【売り場カテゴリ（必ずこの5つのいずれかを使用）】",
+   "野菜・果物 / 肉・魚・卵 / 豆腐・乳製品・冷蔵 / 調味料・乾物・缶詰 / 冷凍・その他",
+   "【統合ルール】",
+   "・「たまねぎ」「玉ねぎ」などの表記ゆれや同じ食材は1件にまとめ、分量は分かりやすく合算または併記する（例: 1.5個、または 1個＋1/2個）",
+   "・統合時は元の from（どの料理で使うか）を重複なくすべて引き継ぐ",
+   "・qty は数値合算できる場合のみ数値、単位が混在して無理な場合は qty:0, unit:\"\" にして name に「玉ねぎ 1個＋1/2個」のように書く",
+   "【入力データ(JSON)】",
+   JSON.stringify(inputItems),
+   "【出力JSON形式】",
+   '{"items":[{"aisle":"野菜・果物","name":"玉ねぎ","qty":1.5,"unit":"個","from":["肉じゃが","カレー"]}]}'
+  ].join("\n");
+
+  var raw=await callGemini({
+   prompt:prompt,
+   jsonMode:true,
+   maxOutputTokens:2500,
+   temperature:0.2
+  });
+  var data=parseAiJson(raw);
+  var outItems=(data&&Array.isArray(data.items))?data.items:[];
+  if(!outItems.length)throw new Error("整理結果を取得できませんでした。");
+
+  var prevShop=JSON.parse(JSON.stringify(shop));
+  var doneItems=shop.filter(function(x){return x.done});
+  var newTodo=outItems.map(function(it){
+   var a=String(it.aisle||"").trim();
+   if(SHOP_AISLE_ORDER.indexOf(a)<0)a="冷凍・その他";
+   var fromArr=Array.isArray(it.from)?it.from.filter(Boolean):[];
+   return {
+    id:uid(),
+    name:String(it.name||"").trim()||"品目",
+    qty:Number(it.qty)||0,
+    unit:String(it.unit||"").trim(),
+    from:fromArr,
+    aisle:a,
+    done:false
+   };
+  });
+  shop=newTodo.concat(doneItems);
+  saveShop();updateBadge();renderShop();
+  toast("売り場別に整理しました（"+todo.length+"件→"+newTodo.length+"件）","元に戻す",function(){
+   shop=prevShop;saveShop();updateBadge();renderShop();toast("整理前に戻しました");
+  });
+ }catch(err){
+  toast(err.message||"売り場整理に失敗しました");
+ }finally{
+  btn.disabled=false;btn.textContent=origTxt;
+ }
+};
+
+tlLoadCache();
 
 initData();
 })();
